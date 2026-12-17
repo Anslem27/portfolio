@@ -18,7 +18,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import {
     MessageCircle,
     Apple,
-    Youtube,
     Gamepad2,
     Code2,
     Activity,
@@ -157,10 +156,6 @@ const DiscordActivityStream: React.FC = () => {
         setImageErrors(prev => ({ ...prev, [id]: true }));
     };
 
-    useEffect(() => {
-        setImageErrors({});
-    }, [lanyard.data]);
-
     // Loading state
     if (lanyard.isValidating && !lanyard.data) {
         return (
@@ -231,6 +226,7 @@ const DiscordActivityStream: React.FC = () => {
         if (musicData.title) {
             const platformInfo = musicPlatforms[platform];
             const musicActivityId = `music-${platform}`;
+            const musicImageErrorKey = `${musicActivityId}:${musicData.imageUrl ?? ""}`;
 
             activityComponents.push(
                 <TooltipProvider key={musicActivityId}>
@@ -241,9 +237,9 @@ const DiscordActivityStream: React.FC = () => {
                                 <div className="relative">
                                     <Avatar className="h-12 w-12">
                                         <AvatarImage
-                                            src={!imageErrors[musicActivityId] ? musicData.imageUrl : undefined}
+                                            src={!imageErrors[musicImageErrorKey] ? musicData.imageUrl : undefined}
                                             alt="Album art"
-                                            onError={() => handleImageError(musicActivityId)}
+                                            onError={() => handleImageError(musicImageErrorKey)}
                                         />
                                         <AvatarFallback
                                             className="text-xs"
@@ -339,6 +335,7 @@ const DiscordActivityStream: React.FC = () => {
         const activityImage = activity.assets?.large_image
             ? `https://cdn.discordapp.com/app-assets/${activity.application_id}/${activity.assets.large_image}`
             : undefined;
+        const activityImageErrorKey = `${activityId}:${activityImage ?? ""}`;
 
         // Determine activity type
         const isCodeActivity = /code|vs code|visual studio|intellij|webstorm/i.test(activity.name);
@@ -355,9 +352,9 @@ const DiscordActivityStream: React.FC = () => {
                             <div className="relative">
                                 <Avatar className="h-12 w-12">
                                     <AvatarImage
-                                        src={!imageErrors[activityId] ? activityImage : undefined}
+                                        src={!imageErrors[activityImageErrorKey] ? activityImage : undefined}
                                         alt="Activity icon"
-                                        onError={() => handleImageError(activityId)}
+                                        onError={() => handleImageError(activityImageErrorKey)}
                                     />
                                     <AvatarFallback
                                         style={{ backgroundColor: `${activityColor}15` }}

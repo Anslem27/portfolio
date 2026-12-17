@@ -4,13 +4,13 @@ import { HomeIcon, NotebookIcon } from "lucide-react";
 export const DATA = {
   name: "Anslem Seguya",
   initials: "SA",
-  url: "https://ansy-io.vercel.app",
-  location: "Somehwere in Africa, UG",
+  url: "https://dev.backlogr.site",
+  location: "World",
   locationLink: "https://www.google.com/maps/place/kampala",
   description:
-    "Casual Gamer ( Redditor / Developer / Writer / Cat Lover )",
+    "Software engineer in building mobile apps and web experiences with Flutter, Dart, and TypeScript.",
   summary:
-    "I am a software developer with a passion for creating digital solutions and stunning UIs. I specialize in mobile app development, from basic planning and design to solving real-life problems with code . Offline, I enjoy listening to indie alternative music. I also write articles about coding and other topics on [medium](https://medium.com/@anslemAnsy).",
+    "I’m a software engineer. I build mobile apps and web experiences, with a focus on Flutter and practical digital products. I also write about coding and what I’m learning on [Medium](https://medium.com/@anslemAnsy).",
   avatarUrl: "/me.jpeg",
   skills: [
     "Flutter",
@@ -41,7 +41,7 @@ export const DATA = {
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "www.linkedin.com/in/seguya-anslem",
+        url: "https://www.linkedin.com/in/seguya-anslem",
         icon: Icons.linkedin,
 
         navbar: true,
@@ -55,6 +55,42 @@ export const DATA = {
     },
   },
   projects: [
+    {
+      title: "Luma, Lemmy client",
+      href: "https://backlogr.site/",
+      dates: "2026",
+      active: true,
+      description:
+        "A mobile Lemmy client for exploring communities, sharing posts, joining conversations, and commenting with the Lemmy community.",
+      technologies: ["Flutter", "Dart", "Lemmy"],
+      links: [
+        {
+          type: "Website",
+          href: "https://backlogr.site/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/luma.png",
+      video: "",
+    },
+    {
+      title: "Buildabase, PC builder",
+      href: "https://buildbase-gamma.vercel.app/",
+      dates: "2026",
+      active: true,
+      description:
+        "A website for planning PC builds, exploring components, and putting together a setup that fits your needs and budget.",
+      technologies: ["Next.js", "TypeScript"],
+      links: [
+        {
+          type: "Website",
+          href: "https://buildbase-gamma.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/buildbase.png",
+      video: "",
+    },
     {
       title: "Backlogr - Game backlog tracking mobile app.",
       href: "#",
@@ -136,7 +172,7 @@ export const DATA = {
         },
         {
           type: "Source",
-          href: "https://ansy-io.vercel.app/https://github.com/Anslem27/gem-music",
+          href: "https://github.com/Anslem27/gem-music",
           icon: <Icons.github className="size-3" />,
         },
       ],

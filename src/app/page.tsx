@@ -25,12 +25,9 @@ export default function Page() {
                 yOffset={8}
                 text="hey there 👋, I'm"
               />
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-2xl font-bold tracking-tighter sm:text-4xl xl:text-4xl/none"
-                yOffset={8}
-                text={`${DATA.name.split(" ")[0]}`}
-              />
+              <h1 className="text-2xl font-bold tracking-tighter sm:text-4xl xl:text-4xl/none">
+                {DATA.name}
+              </h1>
               <BlurFadeText
                 className="text-sm max-w-[600px] md:text-md"
                 delay={BLUR_FADE_DELAY}
@@ -51,9 +48,9 @@ export default function Page() {
           <h2 className="text-xl font-bold">About</h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <Markdown className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
-            {DATA.summary}
-          </Markdown>
+          <div className="prose max-w-full text-pretty font-sans text-sm text-muted-foreground dark:prose-invert">
+            <Markdown>{DATA.summary}</Markdown>
+          </div>
         </BlurFade>
       </section>
       <section id="discord">

@@ -4,28 +4,47 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
 import "./globals.css";
-
-const fontSans = FontSans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
-    template: `%s | ${DATA.name}`,
+    default: "Anslem Seguya | Software Developer",
+    template: `%s | Anslem Seguya`,
   },
   description: DATA.description,
+  alternates: {
+    canonical: "/",
+  },
+  authors: [{ name: DATA.name, url: DATA.url }],
+  creator: DATA.name,
+  icons: {
+    icon: [
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    shortcut: "/favicon.ico",
+  },
+  manifest: "/site.webmanifest",
+  appleWebApp: {
+    title: "Anslem",
+  },
   openGraph: {
-    title: `${DATA.name}`,
+    title: "Anslem Seguya | Software Developer",
     description: DATA.description,
     url: DATA.url,
-    siteName: `${DATA.name}`,
+    siteName: "Anslem Seguya",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: DATA.avatarUrl,
+        width: 400,
+        height: 400,
+        alt: "Anslem Seguya",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -39,12 +58,10 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
-    card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
+    title: "Anslem Seguya | Software Developer",
+    description: DATA.description,
+    card: "summary",
+    images: [DATA.avatarUrl],
   },
 };
 
@@ -57,8 +74,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6",
-          fontSans.variable
+          "min-h-screen bg-background font-sans antialiased max-w-2xl mx-auto py-12 sm:py-24 px-6"
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
